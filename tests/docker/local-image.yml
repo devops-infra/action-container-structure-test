@@ -12,10 +12,9 @@ commandTests:
       - -lc
       - command -v bash >/dev/null 2>&1 && command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1
 
-  - name: Alpine version check
-    command: cat
-    args: [/etc/os-release]
-    expectedOutput: [VERSION_ID=3\.24\.1]
+  - name: Alpine version
+    command: grep
+    args: ['-Fx', 'VERSION_ID={{ALPINE_VERSION}}', /etc/os-release]
 
   - name: Temporary and APK cache cleaned
     command: bash
